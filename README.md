@@ -1,7 +1,7 @@
 # java-serialization-kotlinx
 
 Reads what `java.io.ObjectOutputStream` writes, without the JVM, and decodes it into `@Serializable`
-classes with a kotlinx.serialization format. Kotlin Multiplatform (JVM and Android so far), all of
+classes with a kotlinx.serialization format. Kotlin Multiplatform (JVM, Android and Kotlin/Wasm in browsers), all of
 it common code, over Okio. Decoding only.
 
 ## Setup
@@ -14,7 +14,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.Reco1I.java-serialization-kotlinx:java-serialization-kotlinx:0.1.0")
+    implementation("com.github.Reco1I.java-serialization-kotlinx:java-serialization-kotlinx:0.2.0")
 }
 ```
 

@@ -1,8 +1,9 @@
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 // Reads Java's object serialization without the JVM: JavaObjectInputStream, and JavaSerialization,
-// a decode-only kotlinx.serialization format over it. Kotlin Multiplatform, android and jvm for
-// now, all of it common code (checkCommonSources checks it).
+// a decode-only kotlinx.serialization format over it. Kotlin Multiplatform, android, jvm and
+// wasmJs (browsers), all of it common code (checkCommonSources checks it).
 plugins {
     kotlin("multiplatform") version "2.4.10"
     id("com.android.kotlin.multiplatform.library") version "9.2.1"
@@ -13,9 +14,9 @@ plugins {
 
 // JitPack serves it as com.github.Reco1I.java-serialization-kotlinx:java-serialization-kotlinx:<tag>
 // (the group of its multi-module projects, as it has an artifact per target:
-// java-serialization-kotlinx-jvm, -android, which Gradle picks from the root one's metadata).
+// java-serialization-kotlinx-jvm, -android, -wasm-js, which Gradle picks from the root one's metadata).
 group = "com.github.Reco1I.java-serialization-kotlinx"
-version = "0.1.0"
+version = "0.2.0"
 
 kotlin {
     android {
@@ -32,6 +33,11 @@ kotlin {
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
         }
+    }
+
+    @OptIn(ExperimentalWasmDsl::class)
+    wasmJs {
+        browser()
     }
 
     explicitApi()
@@ -87,7 +93,7 @@ publishing {
 
 
 /**
- * Fails when common code uses the JVM. Both targets are JVMs, so the compiler lets commonMain see
+ * Fails when common code uses the JVM. The JVM targets let commonMain see
  * the JDK; this catches what it doesn't: Java imports and the stdlib members only the JVM has.
  * Comments are skipped, and so are what strings hold (such as the names of the Java classes the
  * format reads).
